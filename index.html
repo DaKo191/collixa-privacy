@@ -69,6 +69,7 @@
 
     .language-switcher {
       display: inline-flex;
+      flex-wrap: wrap;
       gap: 8px;
       margin-top: 22px;
       padding: 4px;
@@ -142,16 +143,17 @@
   <header>
     <h1><span class="brand">Collixa</span></h1>
 
-    <div class="language-switcher" role="group" aria-label="Sprache / Language">
-      <button type="button" id="lang-de" aria-pressed="true">Deutsch</button>
-      <button type="button" id="lang-en" aria-pressed="false">English</button>
+    <div class="language-switcher" role="group" aria-label="Sprache / Language / Langue">
+      <button type="button" id="lang-de" lang="de" aria-controls="policy-de" aria-pressed="true">Deutsch</button>
+      <button type="button" id="lang-en" lang="en" aria-controls="policy-en" aria-pressed="false">English</button>
+      <button type="button" id="lang-fr" lang="fr" aria-controls="policy-fr" aria-pressed="false">Français</button>
     </div>
   </header>
 
   <article id="policy-de" class="policy" lang="de">
     <header>
       <h1>Datenschutzerklärung für Collixa</h1>
-      <p class="updated">Stand: 3. Oktober 2026</p>
+      <p class="updated">Stand: 9. Dezember 2026</p>
     </header>
 
     <section class="card">
@@ -204,9 +206,9 @@
 
     <section class="card">
       <h2>7. Optionaler Kartenkatalog-Sync</h2>
-      <p>Nutzer können in den Einstellungen ausdrücklich einen öffentlichen Kartenkatalog von TCGdex herunterladen oder aktualisieren. Dabei ruft Collixa ausschließlich allgemeine öffentliche Katalogmetadaten in deutscher und englischer Sprache ab und speichert diese lokal auf dem Gerät. Die normale Kartensuche verwendet nur diesen lokalen Katalog und stellt keine Netzwerkverbindung her. Erst wenn der Nutzer eine konkrete Katalogkarte zur Identifizierung auswählt, kann Collixa deren öffentliche Katalog-ID in einem gezielten Detailabruf an TCGdex senden, um sammlungsrelevante Variantenangaben vorzuschlagen.</p>
+      <p>Nutzer können in den Einstellungen ausdrücklich einen öffentlichen Kartenkatalog von TCGdex herunterladen oder aktualisieren. Dabei ruft Collixa ausschließlich allgemeine öffentliche Katalogmetadaten in deutscher, englischer und französischer Sprache ab und speichert diese lokal auf dem Gerät. Die normale Kartensuche verwendet nur diesen lokalen Katalog und stellt keine Netzwerkverbindung her. Erst wenn der Nutzer eine konkrete Katalogkarte zur Identifizierung auswählt, kann Collixa deren öffentliche Katalog-ID in einem gezielten Detailabruf an TCGdex senden, um sammlungsrelevante Variantenangaben vorzuschlagen.</p>
       <p>Collixa überträgt dabei keine OwnedCard-ID, Sammlungsdaten, Binder, Kartenpositionen, Zustand, Notizen, Nutzerbilder, Recognition-Bilder, geräteinternen IDs oder sonstigen personenbezogenen Collixa-Daten an TCGdex. Collixa lädt keine Nutzerbilder zu TCGdex hoch und lädt auch keine Kartenbilder herunter. Beim Netzwerkabruf verarbeitet TCGdex technisch übliche Verbindungsdaten, insbesondere IP-Adresse und HTTP-Anfragedaten. Für diese Verarbeitung gelten die Datenschutzinformationen von TCGdex.</p>
-      <p>Nach einem ausdrücklich ausgelösten und erfolgreich abgeschlossenen Katalog-Download oder -Update kann Collixa ergänzende öffentliche Seltenheitsmetadaten aus dem statischen Collixa-Katalog abrufen, der über GitHub Pages unter <code>dako191.github.io/collixa-catalog</code> veröffentlicht ist. Die App ruft zunächst ein gemeinsames öffentliches Manifest und anschließend nur die öffentlichen Set-Metadatendateien ab, die für Sets mit mindestens einer bestätigten eigenen Katalogkarte benötigt werden. Dieser Abruf ist vom TCGdex-Katalogabruf getrennt. Die resultierenden Seltenheitsmetadaten werden in der lokalen SQLite-Datenbank gespeichert und offline wiederverwendet; beim App-Start sowie beim Scannen oder Hinzufügen von Karten erfolgt kein automatischer Abruf.</p>
+      <p>Nach einem ausdrücklich ausgelösten und erfolgreich abgeschlossenen Katalog-Download oder -Update kann Collixa ergänzende öffentliche Seltenheitsmetadaten aus dem statischen Collixa-Katalog abrufen, der über GitHub Pages unter <code>dako191.github.io/collixa-catalog</code> veröffentlicht ist. Nutzer können die Seltenheiten in den Einstellungen auch separat manuell aktualisieren. Die App ruft zunächst ein gemeinsames öffentliches Manifest und anschließend nur die öffentlichen Set-Metadatendateien ab, die für Sets mit mindestens einer bestätigten eigenen Katalogkarte benötigt werden. Dieser Abruf ist vom TCGdex-Katalogabruf getrennt. Die resultierenden Seltenheitsmetadaten werden in der lokalen SQLite-Datenbank gespeichert und offline wiederverwendet; beim App-Start sowie beim Scannen oder Hinzufügen von Karten erfolgt kein automatischer Abruf.</p>
       <p>Diese GitHub-Pages-Anfragen enthalten keine OwnedCard-IDs, geräteinternen Collixa-IDs, Kartenmengen, Zustände, Notizen, Bilder, Binder oder Positionen und verwenden keinen Request-Body. Collixa fügt ihnen keine Konto-, Authentifizierungs-, Analytics- oder Tracking-Kennung und keine nutzerspezifischen Query-Parameter hinzu. Da jede öffentliche Set-Datei über ihre öffentliche Set-ID im URL-Pfad adressiert wird, kann GitHub technisch die angeforderte Set-ID beziehungsweise den Pfad zusammen mit üblichen Verbindungsdaten wie IP-Adresse und HTTP-Metadaten erhalten. Die Anfrage überträgt damit weder die vollständige Sammlung noch den Besitz einzelner Karten; aus den angeforderten öffentlichen Set-Metadaten kann jedoch eine begrenzte Set-bezogene Schlussfolgerung möglich sein. Für die Verarbeitung auf der GitHub-Infrastruktur gelten die Datenschutzbestimmungen von GitHub.</p>
       <p>In der Google-Play-Data-Safety-Erklärung wird eine ungefähre Standortbestimmung vorsorglich als optionale Erhebung angegeben, weil GitHub aus Verbindungs- beziehungsweise IP-Daten möglicherweise eine allgemeine geografische Region ableitet. Dies bedeutet nicht, dass Collixa GPS-Zugriff anfordert, den Gerätestandort ausliest oder Bewegungen verfolgt. Es ist nicht als bestätigt anzusehen, dass eine solche Ableitung bei jeder GitHub-Pages-Anfrage erfolgt.</p>
     </section>
@@ -234,7 +236,7 @@
 
     <section class="card">
       <h2>11. Berechtigungen</h2>
-      <p>Collixa verwendet die Kameraberechtigung ausschließlich für den vom Nutzer ausgelösten lokalen Kartenscan. Für Bilder aus der Galerie verwendet Collixa den System-Fotopicker, über den der Nutzer die zu verarbeitenden Bilder selbst auswählt; eine breite Medien- oder Galerieberechtigung wird dafür nicht angefordert. Die Internetberechtigung wird für den optionalen TCGdex-Katalogsync, den gezielten TCGdex-Kartendetailabruf und die nach einer ausdrücklichen Kataloginstallation oder -aktualisierung aus dem statischen Collixa-Katalog über GitHub Pages angeforderten ergänzenden öffentlichen Seltenheitsmetadaten benötigt. Für Scanner und Kartenfotos fordert Collixa keine zusätzliche Mikrofonberechtigung an; auch Kontakt- oder Standortberechtigungen werden nicht angefragt. Backup-Export und -Import verwenden den Android-Systemdialog zur Dokumentauswahl.</p>
+      <p>Collixa verwendet die Kameraberechtigung ausschließlich für den vom Nutzer ausgelösten lokalen Kartenscan. Für Bilder aus der Galerie verwendet Collixa den System-Fotopicker, über den der Nutzer die zu verarbeitenden Bilder selbst auswählt; eine breite Medien- oder Galerieberechtigung wird dafür nicht angefordert. Die Internetberechtigung wird für den optionalen TCGdex-Katalogsync, den gezielten TCGdex-Kartendetailabruf und die aus dem statischen Collixa-Katalog über GitHub Pages angeforderten ergänzenden öffentlichen Seltenheitsmetadaten benötigt. Der Abruf erfolgt nach einer ausdrücklichen Kataloginstallation oder -aktualisierung oder bei einer separaten manuellen Aktualisierung der Seltenheiten. Für Scanner und Kartenfotos fordert Collixa keine zusätzliche Mikrofonberechtigung an; auch Kontakt- oder Standortberechtigungen werden nicht angefragt. Backup-Export und -Import verwenden den Android-Systemdialog zur Dokumentauswahl.</p>
     </section>
 
     <section class="card">
@@ -264,7 +266,7 @@
   <article id="policy-en" class="policy" lang="en" hidden>
     <header>
       <h1>Privacy Policy for Collixa</h1>
-      <p class="updated">Last updated: 3 October 2026</p>
+      <p class="updated">Last updated: 9 December 2026</p>
     </header>
 
     <section class="card">
@@ -317,9 +319,9 @@
 
     <section class="card">
       <h2>7. Optional card catalog sync</h2>
-      <p>Users can explicitly download or update a public card catalog from TCGdex in the settings. Collixa retrieves only general public catalog metadata in German and English and stores it locally on the device. Normal card search uses only this local catalog and does not establish a network connection. Only after the user selects a specific catalog card for identification may Collixa send that card's public catalog ID to TCGdex in one targeted detail request to suggest collection-relevant variant information.</p>
+      <p>Users can explicitly download or update a public card catalog from TCGdex in the settings. Collixa retrieves only general public catalog metadata in German, English, and French and stores it locally on the device. Normal card search uses only this local catalog and does not establish a network connection. Only after the user selects a specific catalog card for identification may Collixa send that card's public catalog ID to TCGdex in one targeted detail request to suggest collection-relevant variant information.</p>
       <p>Collixa does not transmit an OwnedCard ID, collection data, binders, card placements, condition, notes, user images, recognition images, internal device identifiers, or other personal Collixa data to TCGdex. Collixa does not upload user images to TCGdex and does not download card images. During the network request, TCGdex technically processes ordinary connection data, including the IP address and HTTP request data. TCGdex's privacy information applies to this processing.</p>
-      <p>After an explicitly requested catalog download or update has completed successfully, Collixa may request supplementary public rarity metadata from Collixa's static catalog published through GitHub Pages at <code>dako191.github.io/collixa-catalog</code>. The app first requests a common public manifest and then downloads only the public Set metadata files required for Sets containing at least one confirmed owned catalog card. This request is separate from the TCGdex catalog request. The resulting rarity metadata is stored in the local SQLite database and reused offline; no automatic request is made at app startup or while scanning or adding cards.</p>
+      <p>After an explicitly requested catalog download or update has completed successfully, Collixa may request supplementary public rarity metadata from Collixa's static catalog published through GitHub Pages at <code>dako191.github.io/collixa-catalog</code>. Users can also refresh rarity data separately in the settings. The app first requests a common public manifest and then downloads only the public Set metadata files required for Sets containing at least one confirmed owned catalog card. This request is separate from the TCGdex catalog request. The resulting rarity metadata is stored in the local SQLite database and reused offline; no automatic request is made at app startup or while scanning or adding cards.</p>
       <p>These GitHub Pages requests contain no OwnedCard IDs, device-internal Collixa IDs, card quantities, conditions, notes, images, binders, or placements and have no request body. Collixa adds no account, authentication, analytics, or tracking identifier and no user-specific query parameter. Because each public Set file is addressed by its public Set ID in the URL path, GitHub can technically receive the requested Set ID/path together with ordinary connection data such as the IP address and HTTP metadata. The request therefore does not transmit the full collection or individual card ownership, but the requested public Set metadata can permit a limited Set-related inference. GitHub's privacy terms apply to processing on GitHub infrastructure.</p>
       <p>The Google Play Data Safety declaration conservatively identifies approximate location as optional collection because GitHub may derive a general geographic region from connection or IP data. This does not mean that Collixa requests GPS access, reads the device's location, or tracks movement. It is not established that this derivation occurs for every GitHub Pages request.</p>
     </section>
@@ -347,7 +349,7 @@
 
     <section class="card">
       <h2>11. Permissions</h2>
-      <p>Collixa uses the camera permission exclusively for a local card scan explicitly initiated by the user. For images from the photo library, Collixa uses the system photo picker, through which the user selects the images to be processed; no broad media or photo-library permission is requested for this purpose. The internet permission is required for the optional TCGdex catalog sync, the targeted TCGdex card-detail request, and the supplementary public rarity metadata requested from Collixa's static catalog through GitHub Pages after an explicit catalog install or update. Collixa does not request an additional microphone permission for scanning or card photos, and it does not request contacts or location permissions. Backup export and import use the Android system document picker.</p>
+      <p>Collixa uses the camera permission exclusively for a local card scan explicitly initiated by the user. For images from the photo library, Collixa uses the system photo picker, through which the user selects the images to be processed; no broad media or photo-library permission is requested for this purpose. The internet permission is required for the optional TCGdex catalog sync, the targeted TCGdex card-detail request, and the supplementary public rarity metadata requested from Collixa's static catalog through GitHub Pages after an explicit catalog install or update or during a separate manual rarity refresh. Collixa does not request an additional microphone permission for scanning or card photos, and it does not request contacts or location permissions. Backup export and import use the Android system document picker.</p>
     </section>
 
     <section class="card">
@@ -374,56 +376,173 @@
     </section>
   </article>
 
+  <article id="policy-fr" class="policy" lang="fr" hidden>
+    <header>
+      <h1>Politique de confidentialité de Collixa</h1>
+      <p class="updated">Dernière mise à jour : 9 décembre 2026</p>
+    </header>
+
+    <section class="card">
+      <h2>1. Responsable du traitement et contact</h2>
+      <p>Le responsable du traitement des données dans le cadre de l’utilisation de Collixa est :</p>
+      <p>David Körner</p>
+      <p>E-mail : <a href="mailto:collixa.app@gmail.com">collixa.app@gmail.com</a></p>
+    </section>
+
+    <section class="card">
+      <h2>2. Finalité de l’application</h2>
+      <p>Collixa permet d’organiser numériquement des cartes à collectionner physiques et leur rangement dans des classeurs, des pages et des pochettes. Dans la version actuelle de l’application, les données de collection saisies par l’utilisateur sont stockées localement sur son appareil.</p>
+    </section>
+
+    <section class="card">
+      <h2>3. Données stockées localement</h2>
+      <p>Les données stockées localement peuvent notamment comprendre :</p>
+      <ul>
+        <li>les noms des cartes et les données facultatives d’identification ou de tri</li>
+        <li>la langue, l’état et la variante des cartes</li>
+        <li>les notes sur les cartes</li>
+        <li>les photos facultatives que l’utilisateur enregistre de ses propres cartes physiques</li>
+        <li>les noms et caractéristiques des classeurs</li>
+        <li>les emplacements des cartes dans les classeurs, les pages et les pochettes</li>
+        <li>les règles de tri et les groupes de tri personnalisés de chaque classeur</li>
+        <li>les paramètres de l’application, comme la langue choisie</li>
+      </ul>
+      <p>Collixa utilise une base de données SQLite locale sur l’appareil. Une carte peut également être enregistrée sans identification supplémentaire ou sans emplacement dans un classeur.</p>
+    </section>
+
+    <section class="card">
+      <h2>4. Absence de compte Collixa, de publicité et de services d’analyse propres</h2>
+      <p>Collixa n’utilise pas de comptes utilisateur et ne demande ni inscription ni connexion.</p>
+      <p>L’application ne contient pas de publicité. Collixa n’utilise pas ses propres services d’analyse ou de suivi du comportement des utilisateurs et ne crée pas de profils publicitaires.</p>
+      <p>Indépendamment de cela, le SDK Google ML Kit utilisé pour la reconnaissance locale de texte peut traiter des données de télémétrie sur l’utilisation technique et les performances. Ce traitement par Google est décrit séparément à la section 9. Collixa n’exploite pas ses propres serveurs de télémétrie ou d’analyse à cette fin.</p>
+      <p>Collixa ne propose ni synchronisation dans le cloud ni sauvegarde de la collection sur ses serveurs. Les données de collection enregistrées ne sont pas transmises à des serveurs Collixa. Les sauvegardes de l’appareil ou de l’application effectuées par le système d’exploitation dépendent des paramètres et des services de l’appareil. Elles ne constituent pas une synchronisation dans le cloud de Collixa.</p>
+    </section>
+
+    <section class="card">
+      <h2>5. Commentaires par e-mail</h2>
+      <p>Collixa propose une fonction facultative pour envoyer des commentaires. Lorsque l’utilisateur la sélectionne, Collixa ouvre l’application de messagerie configurée sur l’appareil et prépare un message à l’adresse de contact de Collixa.</p>
+      <p>Le message préparé peut contenir la version installée de l’application, le numéro de build et des informations sur le système d’exploitation. Il n’est envoyé que si l’utilisateur l’envoie lui-même depuis son application de messagerie. Collixa ne lit ni les comptes de messagerie, ni les contacts, ni les messages. Les conditions de confidentialité du fournisseur de messagerie utilisé s’appliquent à l’envoi et au traitement ultérieur.</p>
+    </section>
+
+    <section class="card">
+      <h2>6. Connexions liées à l’application et aux mises à jour</h2>
+      <p>Les mises à jour de l’application sont distribuées exclusivement sous la forme de nouvelles versions ordinaires via Google Play. Au démarrage, Collixa ne recherche pas elle-même de mises à jour via Expo/EAS Updates ou une intégration Google Play In-App Updates.</p>
+      <p>Lorsque l’utilisateur installe ou met à jour l’application via Google Play, les conditions de confidentialité de Google Play s’appliquent au traitement technique effectué par cette plateforme. Collixa ne transmet pas à Google Play les données de collection stockées localement dans le cadre de la distribution de l’application.</p>
+    </section>
+
+    <section class="card">
+      <h2>7. Synchronisation facultative du catalogue de cartes</h2>
+      <p>Dans les paramètres, l’utilisateur peut demander le téléchargement ou la mise à jour d’un catalogue public de cartes auprès de TCGdex. Collixa récupère uniquement des métadonnées publiques générales du catalogue en allemand, en anglais et en français et les enregistre localement sur l’appareil. La recherche habituelle de cartes utilise uniquement ce catalogue local et ne nécessite aucune connexion réseau. Ce n’est qu’après la sélection d’une carte précise du catalogue à des fins d’identification que Collixa peut envoyer son identifiant public à TCGdex dans une requête ciblée afin de suggérer des variantes pertinentes pour la collection.</p>
+      <p>Collixa ne transmet à TCGdex ni identifiant OwnedCard, ni données de collection, classeurs, emplacements, états, notes, images de l’utilisateur, images utilisées pour la reconnaissance, identifiants internes à l’appareil ou autres données personnelles traitées par Collixa. Collixa n’envoie pas d’images de l’utilisateur à TCGdex et ne télécharge pas d’images de cartes. Lors de la requête, TCGdex traite les données techniques habituelles de connexion, notamment l’adresse IP et les données de la requête HTTP. Les informations de confidentialité de TCGdex s’appliquent à ce traitement.</p>
+      <p>Après un téléchargement ou une mise à jour du catalogue demandé par l’utilisateur et terminé avec succès, Collixa peut récupérer des métadonnées publiques complémentaires sur les raretés depuis son catalogue statique publié sur GitHub Pages à l’adresse <code>dako191.github.io/collixa-catalog</code>. L’utilisateur peut aussi lancer séparément une mise à jour des raretés dans les paramètres. L’application consulte d’abord un manifeste public commun, puis récupère uniquement les fichiers publics nécessaires pour les séries comprenant au moins une carte du catalogue dont la présence dans la collection est confirmée. Cet accès est distinct de la requête de catalogue auprès de TCGdex. Les métadonnées de rareté sont stockées dans la base SQLite locale et réutilisées hors ligne. Aucune requête automatique n’est effectuée au démarrage de l’application, lors d’un scan ou lors de l’ajout de cartes.</p>
+      <p>Ces requêtes GitHub Pages ne contiennent ni identifiants OwnedCard, ni identifiants Collixa internes à l’appareil, ni quantités, états, notes, images, classeurs ou emplacements. Elles n’ont pas de corps de requête. Collixa n’y ajoute aucun identifiant de compte, d’authentification, d’analyse ou de suivi, ni aucun paramètre de requête propre à l’utilisateur. Chaque fichier public d’une série étant désigné par l’identifiant public de cette série dans le chemin de l’URL, GitHub peut recevoir cet identifiant ou ce chemin avec les données habituelles de connexion, comme l’adresse IP et les métadonnées HTTP. La requête ne transmet donc ni la collection complète ni la possession de cartes individuelles, mais les métadonnées publiques demandées peuvent permettre une déduction limitée concernant les séries. Les conditions de confidentialité de GitHub s’appliquent au traitement sur son infrastructure.</p>
+      <p>Par précaution, la déclaration de sécurité des données sur Google Play indique une collecte facultative de la position approximative, car GitHub pourrait déduire une région géographique générale des données de connexion ou de l’adresse IP. Collixa ne demande pas l’accès au GPS, ne lit pas la position de l’appareil et ne suit pas les déplacements. Il n’est pas établi que cette déduction ait lieu pour chaque requête GitHub Pages.</p>
+    </section>
+
+    <section class="card">
+      <h2>8. Politique de confidentialité publique</h2>
+      <p>La politique de confidentialité publique est hébergée sur GitHub Pages. L’ouverture de cette page établit une connexion à l’infrastructure de GitHub. Les conditions de confidentialité de GitHub s’appliquent au traitement technique correspondant.</p>
+    </section>
+
+    <section class="card">
+      <h2>9. Appareil photo, images sélectionnées et reconnaissance locale de texte</h2>
+      <p>Lorsque l’utilisateur lance explicitement un scan dans le parcours d’identification ou d’ajout de carte, il peut photographier la carte physique ou sélectionner une ou plusieurs images dans le sélecteur de photos du système. Collixa ne parcourt pas automatiquement la photothèque et traite uniquement les images explicitement sélectionnées par l’utilisateur. Google ML Kit Text Recognition v2 reconnaît le texte visible directement sur l’appareil.</p>
+      <p>L’image complète prise avec l’appareil photo est traitée au moyen d’une référence native temporaire, puis supprimée après création du recadrage de la carte. Pour les images sélectionnées, Collixa crée une copie temporaire privée afin de les traiter localement. Les originaux sélectionnés ne sont ni modifiés ni supprimés. Leur URI ou leur chemin d’accès n’est pas enregistré durablement dans SQLite. Dans la mesure du possible, les fichiers temporaires sont supprimés après un nouveau scan, une annulation, un refus ou un enregistrement réussi, ainsi que pendant le cycle de vie normal de l’application. Le résultat de la reconnaissance optique de caractères n’est pas conservé durablement.</p>
+      <p>L’utilisateur peut choisir explicitement de conserver l’image temporaire comme photo de la carte physique concernée. L’option est présélectionnée si aucune photo n’existe. Le remplacement d’une photo existante requiert un choix explicite. Pour une nouvelle carte scannée ou reconnue à partir d’une image sélectionnée, l’image temporaire n’est enregistrée comme photo du recto qu’après l’action explicite « Ajouter la carte ». L’écran de gestion des photos permet d’ajouter, de remplacer ou de supprimer une photo sans supprimer la carte physique elle-même. Les photos conservées restent dans l’espace de stockage privé de l’application et n’apparaissent pas dans la photothèque. Des métadonnées locales associent chacune à une seule carte. La suppression d’une photo ou d’une carte supprime les métadonnées associées. Le fichier photo est supprimé dans la mesure du possible. Une sauvegarde Collixa complète lancée explicitement par l’utilisateur inclut ces photos avec les données de collection.</p>
+      <p>L’image de la carte et le résultat de la reconnaissance sont traités localement pour le scan. Ils ne sont pas transmis comme données d’entrée de reconnaissance à Google, à TCGdex ou à un serveur Collixa. Collixa utilise le modèle latin intégré de ML Kit. La reconnaissance ne nécessite donc pas de télécharger de modèle. Selon Google, le SDK ML Kit peut établir indépendamment des connexions pour des correctifs, la compatibilité des modèles ou du matériel et des mesures techniques de performance et d’utilisation. Peuvent notamment être traités des informations sur l’appareil et l’application, un identifiant propre à l’installation, des données de performance, la configuration de l’API ainsi que des informations sur des événements et des erreurs. Collixa elle-même ne journalise ni ne transmet les images de cartes ou leurs données encodées en Base64.</p>
+      <p>Dans la déclaration de sécurité des données de Google Play vérifiée le 3 octobre 2026, la collecte est indiquée par « Oui » et le partage par « Non ». Les données de diagnostic, les autres données de performance de l’application et les identifiants de l’appareil ou autres identifiants sont déclarés comme collectés de façon facultative à des fins d’analyse. Les interactions avec l’application sont déclarées comme collectées de façon facultative à des fins d’analyse et de fonctionnement. La finalité de fonctionnement couvre également les requêtes auprès de TCGdex et de GitHub Pages déclenchées par l’utilisateur. Une éventuelle déduction de la position approximative par GitHub est également déclarée par précaution comme collecte facultative, comme indiqué à la section 7. Les transferts déclarés sont chiffrés en transit. Collixa ne propose toujours pas de comptes utilisateur ni de procédure gérée par le développeur pour demander la suppression de données utilisateur stockées côté serveur. Les déclarations liées à l’analyse concernent le traitement technique du SDK et non un service d’analyse propre à Collixa.</p>
+    </section>
+
+    <section class="card">
+      <h2>10. Export manuel d’une sauvegarde</h2>
+      <p>L’utilisateur peut créer explicitement une sauvegarde Collixa complète et portable. Elle contient une copie cohérente de la base de données locale, y compris la collection, les paramètres et le catalogue local, ainsi que les photos de cartes enregistrées durablement par l’utilisateur. La sauvegarde n’est pas chiffrée.</p>
+      <p>Collixa ouvre la boîte de dialogue Android dans laquelle l’utilisateur choisit le nom et l’emplacement du fichier. Selon les fournisseurs de documents configurés sur son appareil, il peut aussi choisir un fournisseur de stockage dans le cloud. Collixa n’intègre pas de tel fournisseur, ne téléverse pas automatiquement les sauvegardes et ne les transmet pas à un serveur Collixa. Les conditions et les informations de confidentialité du fournisseur externe choisi s’appliquent lorsqu’il est utilisé. Après l’export, il appartient à l’utilisateur de protéger, de conserver et, le cas échéant, de partager le fichier exporté. Les copies temporaires de la base et les archives stockées dans l’espace privé de l’application sont supprimées dans la mesure du possible après réussite, annulation ou erreur.</p>
+      <p>L’utilisateur peut également sélectionner explicitement une sauvegarde Collixa dans la boîte de dialogue Android et la restaurer localement. Collixa copie d’abord le fichier sélectionné dans un espace privé de préparation et vérifie sa structure, la base de données, les tailles des fichiers et leurs sommes de contrôle. L’application demande ensuite une confirmation explicite. Une fois la restauration confirmée, la base de données locale et les photos de cartes de l’utilisateur sont remplacées par celles de la sauvegarde. Collixa conserve temporairement un état de retour en arrière privé et un journal local de restauration pour les échecs ou interruptions. Les fichiers de préparation, de retour en arrière et du journal sont supprimés dans la mesure du possible après une restauration achevée ou une récupération réussie. L’import ne déclenche aucune communication réseau et ne téléverse pas le fichier sélectionné.</p>
+    </section>
+
+    <section class="card">
+      <h2>11. Autorisations</h2>
+      <p>Collixa utilise l’autorisation d’accès à l’appareil photo uniquement pour un scan local de carte explicitement lancé par l’utilisateur. Pour les images de la photothèque, Collixa utilise le sélecteur de photos du système afin que l’utilisateur choisisse les images à traiter. Aucune autorisation d’accès étendu aux médias ou à la photothèque n’est demandée à cette fin. L’autorisation d’accès à Internet est nécessaire pour la synchronisation facultative du catalogue TCGdex, la requête ciblée sur une carte TCGdex et la récupération de métadonnées publiques de rareté depuis le catalogue statique de Collixa sur GitHub Pages après l’installation ou la mise à jour explicite du catalogue, ou lors d’une mise à jour manuelle distincte des raretés. Collixa ne demande pas d’autorisation supplémentaire d’accès au microphone pour les scans ou les photos de cartes, ni d’accès aux contacts ou à la localisation. L’export et l’import de sauvegardes utilisent le sélecteur de documents d’Android.</p>
+    </section>
+
+    <section class="card">
+      <h2>12. Stockage et suppression</h2>
+      <p>L’utilisateur peut supprimer individuellement des cartes dans l’application. Les emplacements et les métadonnées des photos associées sont également supprimés. Les fichiers photo correspondants sont supprimés dans la mesure du possible.</p>
+      <p>La suppression d’un classeur supprime le classeur, ses emplacements et ses paramètres de tri. Les cartes physiques qu’il contenait ne sont pas supprimées automatiquement. Elles restent sans classeur attribué.</p>
+      <p>Les données stockées localement peuvent être perdues lors de la désinstallation ou de la réinitialisation de l’application, ou lorsque ses données sont effacées. Collixa ne conserve pas de copie côté serveur à partir de laquelle ces données pourraient être restaurées. Une sauvegarde Collixa enregistrée au préalable par l’utilisateur dans un emplacement approprié n’est pas affectée et peut être réimportée avec la fonction de restauration.</p>
+      <p>Comme Collixa ne propose pas de comptes utilisateur et ne conserve pas de données de collection sur ses propres serveurs, le développeur ne gère pas de procédure de demande de suppression de telles données côté serveur. Les fonctions de suppression locale restent disponibles dans l’application.</p>
+    </section>
+
+    <section class="card">
+      <h2>13. Sécurité des données</h2>
+      <p>La sécurité des données stockées localement dépend aussi de celle de l’appareil et de son système d’exploitation. L’utilisateur doit protéger de manière appropriée son appareil et les fichiers de sauvegarde exportés non chiffrés. Collixa ne fournit pas son propre service de sauvegarde dans le cloud.</p>
+    </section>
+
+    <section class="card">
+      <h2>14. Modifications de cette politique</h2>
+      <p>Cette politique peut être mise à jour en cas de modification des fonctionnalités de Collixa, des services utilisés par l’application ou des exigences légales. La version en vigueur est publiée sur la page publique de la politique de confidentialité.</p>
+    </section>
+
+    <section class="card">
+      <h2>15. Contact</h2>
+      <p>Pour toute question relative à la confidentialité, le responsable du traitement est joignable à l’adresse <a href="mailto:collixa.app@gmail.com">collixa.app@gmail.com</a>.</p>
+    </section>
+  </article>
+
   <footer>© 2026 Collixa</footer>
 </main>
 
 <script>
   (() => {
-    const de = document.getElementById("policy-de");
-    const en = document.getElementById("policy-en");
-    const deButton = document.getElementById("lang-de");
-    const enButton = document.getElementById("lang-en");
+    const titles = new Map([
+      ["de", "Datenschutzerklärung – Collixa"],
+      ["en", "Privacy Policy – Collixa"],
+      ["fr", "Politique de confidentialité – Collixa"],
+    ]);
 
     function setLanguage(language) {
-      const useEnglish = language === "en";
+      for (const code of titles.keys()) {
+        const selected = code === language;
+        document.getElementById(`policy-${code}`).hidden = !selected;
+        document.getElementById(`lang-${code}`).setAttribute("aria-pressed", String(selected));
+      }
 
-      de.hidden = useEnglish;
-      en.hidden = !useEnglish;
-
-      deButton.setAttribute("aria-pressed", String(!useEnglish));
-      enButton.setAttribute("aria-pressed", String(useEnglish));
-
-      document.documentElement.lang = useEnglish ? "en" : "de";
-      document.title = useEnglish
-        ? "Privacy Policy – Collixa"
-        : "Datenschutzerklärung – Collixa";
+      document.documentElement.lang = language;
+      document.title = titles.get(language);
 
       try {
-        localStorage.setItem("collixaPrivacyLanguage", useEnglish ? "en" : "de");
+        localStorage.setItem("collixaPrivacyLanguage", language);
       } catch {
         // Language preference is optional. The page works without localStorage.
       }
     }
 
-    let initialLanguage = "de";
+    const browserLanguage = (navigator.language || "").toLowerCase().split("-")[0];
+    let initialLanguage = titles.has(browserLanguage) ? browserLanguage : "de";
 
     try {
       const savedLanguage = localStorage.getItem("collixaPrivacyLanguage");
-      if (savedLanguage === "de" || savedLanguage === "en") {
+      if (titles.has(savedLanguage)) {
         initialLanguage = savedLanguage;
-      } else if ((navigator.language || "").toLowerCase().startsWith("en")) {
-        initialLanguage = "en";
       }
     } catch {
-      if ((navigator.language || "").toLowerCase().startsWith("en")) {
-        initialLanguage = "en";
-      }
+      // Use the browser language when the preference cannot be read.
     }
 
-    deButton.addEventListener("click", () => setLanguage("de"));
-    enButton.addEventListener("click", () => setLanguage("en"));
+    function linkedLanguage() {
+      return location.hash.match(/^#(?:policy-)?(de|en|fr)$/)?.[1];
+    }
 
-    setLanguage(initialLanguage);
+    for (const code of titles.keys()) {
+      document.getElementById(`lang-${code}`).addEventListener("click", () => setLanguage(code));
+    }
+
+    window.addEventListener("hashchange", () => {
+      const language = linkedLanguage();
+      if (language) setLanguage(language);
+    });
+
+    setLanguage(linkedLanguage() || initialLanguage);
   })();
 </script>
 </body>
